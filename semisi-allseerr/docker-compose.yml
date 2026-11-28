@@ -1,0 +1,29 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Host port 5057 comes from umbrel-app.yml. Do not put Umbrel proxy login
+      # in front of Allseerr; it has its own Jellyfin sign-in, like official Seerr.
+      APP_HOST: semisi-allseerr_server_1
+      APP_PORT: 5055
+      PROXY_AUTH_WHITELIST: "/api/*"
+
+  server:
+    # Pin the current "latest" image. As of 2026-11-28, latest and the 3.5 tag
+    # both point at 3.5.2.9, not at the newer-numbered 3.5.2.10 tag.
+    image: ghcr.io/dancue44/allseerr:3.5.2.9@sha256:6a8a3dcd338f235b1aaa6ddacbe83b2daf33fc0cb4d89b6313fd30e41b546b1d
+    user: "1000:1000"
+    init: true
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/config
+    environment:
+      - TZ=America/Los_Angeles
+      - LOG_LEVEL=info
+    restart: on-failure
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/status || exit 1
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+      retries: 3

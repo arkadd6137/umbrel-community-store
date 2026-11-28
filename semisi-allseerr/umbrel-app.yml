@@ -1,0 +1,50 @@
+manifestVersion: 1.1
+id: semisi-allseerr
+category: media
+name: Allseerr
+version: "3.5.2.9"
+tagline: Seerr-based requests for movies, shows, and music (trial, alongside official Seerr)
+icon: https://raw.githubusercontent.com/DanCue44/Allseerr/main/public/allseerr-logo.png
+description: >-
+  Allseerr is a Seerr fork that adds music requests through Lidarr, while keeping
+  movie and TV requests, Jellyfin sign-in, and the same permission model.
+
+
+  This is a trial app meant to run next to official Seerr, not replace it. Official
+  Seerr stays at port 5056 for family movie and TV requests. This app listens on
+  port 5057.
+
+
+  🛠️ SET-UP INSTRUCTIONS
+
+
+  Complete the first-run wizard by signing in with the Jellyfin admin account.
+  Then add your services (use these addresses from this container):
+
+    - Jellyfin: jellyfin_server_1:8096
+    - Sonarr: sonarr_server_1:8989
+    - Radarr: radarr_server_1:7878
+    - Lidarr: lidarr_server_1:8686
+
+
+  For Lidarr, use root folder /music-new and quality profile Lossless or MP3-320.
+
+
+  Keep movie and TV requests in official Seerr during the trial so nothing is
+  requested twice.
+developer: DanCue44 (Allseerr) / Seerr Team
+website: https://allseerr.com/
+submitter: Semisi
+submission: https://github.com/arkadd6137/umbrel-community-store
+repo: https://github.com/DanCue44/Allseerr
+support: https://github.com/DanCue44/Allseerr/issues
+port: 5057
+gallery: []
+releaseNotes: >-
+  Trial package of Allseerr 3.5.2.9, pinned by digest, for a side-by-side test
+  with official Seerr. Does not replace or modify the official Seerr app.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
