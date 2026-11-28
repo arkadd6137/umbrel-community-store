@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Allseerr runs as UID 1000 (same as official Seerr). If Docker created
+# data/config as root, the container cannot write its database and never
+# becomes ready, so Umbrel's app_proxy never binds the host port.
+APP_DATA_DIR="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")/data"
+mkdir -p "${APP_DATA_DIR}/config"
+chown -R 1000:1000 "${APP_DATA_DIR}"
