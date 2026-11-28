@@ -9,12 +9,27 @@ services:
       APP_PORT: 5055
       PROXY_AUTH_WHITELIST: "/api/*"
 
+  # One-shot permissions fix. Official Umbrel apps (fulcrum-bch, lonestrike)
+  # use the same Alpine image and depends_on: condition: service_completed_successfully
+  # pattern, which Compose V2 on umbrelOS 2 supports. This does not rely on the
+  # hooks/pre-start executable bit.
+  permissions:
+    image: alpine:3.22.1@sha256:4bcff63911fcb4448bd4fdacec207030997caf25e9bea4045fa6c8c44de311d1
+    user: "0:0"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+    command: ["chown", "-R", "1000:1000", "/config"]
+    restart: "no"
+
   server:
     # Pin the current "latest" image. As of 2026-11-28, latest and the 3.5 tag
     # both point at 3.5.2.9, not at the newer-numbered 3.5.2.10 tag.
     image: ghcr.io/dancue44/allseerr:3.5.2.9@sha256:6a8a3dcd338f235b1aaa6ddacbe83b2daf33fc0cb4d89b6313fd30e41b546b1d
     user: "1000:1000"
     init: true
+    depends_on:
+      permissions:
+        condition: service_completed_successfully
     volumes:
       - ${APP_DATA_DIR}/data/config:/app/config
     environment:
